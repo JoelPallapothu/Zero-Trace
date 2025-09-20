@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloading ZeroTrace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2A4365;
+            --secondary-color: #4299E1;
+            --accent-color: #48BB78;
+            --progress-color: #48BB78;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            background-color: var(--primary-color);
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .download-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background-color: var(--progress-color);
+            transition: width 0.3s ease;
+        }
+
+        .status {
+            margin-top: 1rem;
+            color: var(--primary-color);
+        }
+
+        .download-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .cancel-button {
+            background-color: #e53e3e;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .cancel-button:hover {
+            background-color: #c53030;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: white;
+            margin: 15% auto;
+            padding: 2rem;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 1rem;
+            top: 0.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .certificate {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+        }
+
+        .certificate-details {
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .certificate-details p {
+            margin: 0.5rem 0;
+        }
+
+        .success {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .seal {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin: 2rem 0;
+        }
+
+        .download-cert {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .download-cert:hover {
+            background-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>ZeroTrace</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="download-link" data-platform="windows">Windows</a></li>
+                <li><a href="#" class="download-link" data-platform="mac">macOS</a></li>
+                <li><a href="#" class="download-link" data-platform="linux">Linux</a></li>
+                <li><a href="#" id="certificate-btn">View Certificate</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="download-container">
+        <i class="platform-icon"></i>
+        <h2>Downloading ZeroTrace</h2>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="status" id="status">Starting download...</div>
+        <div class="download-info" id="download-info">
+            Size: <span id="file-size">0</span> MB
+            Speed: <span id="download-speed">0</span> MB/s
+        </div>
+        <button class="cancel-button" id="cancel-download">Cancel Download</button>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificate-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="certificate">
+                <h2>Data Wipe Certificate</h2>
+                <div class="certificate-details">
+                    <p><strong>Certificate ID:</strong> <span id="cert-id"></span></p>
+                    <p><strong>Date:</strong> <span id="cert-date"></span></p>
+                    <p><strong>Status:</strong> <span class="success">Successfully Wiped</span></p>
+                    <div class="seal">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <button class="download-cert">Download Certificate</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const platform = urlParams.get('platform');
+            const progress = document.getElementById('progress');
+            const status = document.getElementById('status');
+            const fileSize = document.getElementById('file-size');
+            const downloadSpeed = document.getElementById('download-speed');
+            
+            // Set platform icon
+            const iconElement = document.querySelector('.platform-icon');
+            iconElement.className = `platform-icon fa-brands fa-${platform === 'mac' ? 'apple' : platform}`;
+
+            // Simulate download progress
+            let downloadProgress = 0;
+            const totalSize = 150; // Mock file size in MB
+            fileSize.textContent = totalSize;
+
+            const downloadInterval = setInterval(() => {
+                if (downloadProgress < 100) {
+                    downloadProgress += 1;
+                    progress.style.width = `${downloadProgress}%`;
+                    
+                    // Update download info
+                    const speed = (Math.random() * 2 + 1).toFixed(1);
+                    downloadSpeed.textContent = speed;
+                    
+                    if (downloadProgress < 95) {
+                        status.textContent = `Downloading... ${downloadProgress}%`;
+                    } else {
+                        status.textContent = 'Finalizing...';
+                    }
+                } else {
+                    clearInterval(downloadInterval);
+                    status.textContent = 'Download Complete!';
+                    setTimeout(() => {
+                        window.close();
+                    }, 2000);
+                }
+            }, 100);
+
+            // Cancel download
+            document.getElementById('cancel-download').addEventListener('click', () => {
+                clearInterval(downloadInterval);
+                status.textContent = 'Download Cancelled';
+                setTimeout(() => {
+                    window.close();
+                }, 1000);
+            });
+
+            // Add download links functionality
+            document.querySelectorAll('.download-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const platform = e.target.dataset.platform;
+                    window.open(
+                        `download-progress.html?platform=${platform}`,
+                        'downloadProgress',
+                        'width=400,height=400,resizable=no'
+                    );
+                });
+            });
+
+            // Certificate modal functionality
+            const certificateBtn = document.getElementById('certificate-btn');
+            const modal = document.getElementById('certificate-modal');
+            const closeModal = document.querySelector('.close-modal');
+            const certId = document.getElementById('cert-id');
+            const certDate = document.getElementById('cert-date');
+
+            // Generate random certificate ID
+            const generateCertId = () => {
+                return 'ZT-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            };
+
+            // Format current date
+            const formatDate = () => {
+                return new Date().toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            };
+
+            certificateBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                certId.textContent = generateCertId();
+                certDate.textContent = formatDate();
+                modal.style.display = 'block';
+            });
+
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            document.querySelector('.download-cert').addEventListener('click', () => {
+                // Simulate certificate download
+                const certificateText = `
+                    ZeroTrace Data Wipe Certificate
+                    Certificate ID: ${certId.textContent}
+                    Date: ${certDate.textContent}
+                    Status: Successfully Wiped
+                    
+                    This certificate verifies that all data has been securely wiped
+                    using ZeroTrace's secure erasure technology.
+                `;
+                
+                const blob = new Blob([certificateText], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ZeroTrace-Certificate-${certId.textContent}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+            });
+
+            // Mock certificate data
+            document.getElementById('cert-id').textContent = 'ZW123456789';
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString();
+        });
+    </script>
+</body>
+</html>

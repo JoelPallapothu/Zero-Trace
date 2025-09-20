@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download ZeroTrace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2A4365;
+            --secondary-color: #4299E1;
+            --accent-color: #48BB78;
+            --text-color: #2D3748;
+            --background-color: #FFFFFF;
+            --gray-light: #EDF2F7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 2rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .nav-header {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .home-button {
+            position: absolute;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .home-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-header h1 {
+            flex: 1;
+        }
+
+        .download-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem auto;
+            max-width: 1000px;
+        }
+
+        .platform-card {
+            background: var(--gray-light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .platform-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .platform-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .fa-google-play, .fa-app-store {
+            font-size: 1.2em;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            width: 100%;
+            margin-top: auto; /* Push footer to bottom */
+        }
+
+        @media (max-width: 768px) {
+            .nav-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .home-button {
+                position: static;
+                margin-bottom: 1rem;
+            }
+
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Progress Modal Styles */
+        .progress-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .progress-content {
+            position: relative;
+            background-color: white;
+            margin: 15vh auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-container {
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .close-progress {
+            position: absolute;
+            right: 1rem;
+            top: 0.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cert-download-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 2rem auto;
+            transition: all 0.3s ease;
+        }
+
+        .cert-download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="nav-header">
+            <a href="index.html" class="home-button">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <h1>Download ZeroTrace</h1>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="download-section">
+            <h2>Choose Your Platform</h2>
+            <p style="text-align: center;">Download ZeroTrace and start protecting your privacy today</p>
+            
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <i class="fa-brands fa-windows platform-icon"></i>
+                    <h3>Windows</h3>
+                    <p>Version 1.0.0</p>
+                    <button class="platform-download" data-platform="windows">
+                        <i class="fas fa-download"></i> Download for Windows
+                    </button>
+                </div>
+                
+                <div class="platform-card">
+                    <i class="fa-brands fa-apple platform-icon"></i>
+                    <h3>macOS</h3>
+                    <p>Version 1.0.0</p>
+                    <button class="platform-download" data-platform="mac">
+                        <i class="fas fa-download"></i> Download for Mac
+                    </button>
+                </div>
+                
+                <div class="platform-card">
+                    <i class="fa-brands fa-android platform-icon"></i>
+                    <h3>Android</h3>
+                    <p>Version 1.0.0</p>
+                    <a href="https://play.google.com/store" class="platform-download" target="_blank">
+                        <i class="fa-brands fa-google-play"></i> Get on Play Store
+                    </a>
+                </div>
+
+                <div class="platform-card">
+                    <i class="fa-brands fa-app-store-ios platform-icon"></i>
+                    <h3>iOS</h3>
+                    <p>Version 1.0.0</p>
+                    <a href="https://apps.apple.com" class="platform-download" target="_blank">
+                        <i class="fa-brands fa-app-store"></i> Get on App Store
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Progress Modal -->
+    <div id="download-progress" class="progress-modal">
+        <div class="progress-content">
+            <span class="close-progress">&times;</span>
+            <div class="progress-container">
+                <i class="platform-icon"></i>
+                <h2>Downloading ZeroTrace</h2>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="status" id="status">Starting download...</div>
+                <div class="download-info">
+                    Size: <span id="file-size">0</span> MB
+                    Speed: <span id="download-speed">0</span> MB/s
+                </div>
+                <button class="platform-download" id="cancel-download">
+                    <i class="fas fa-times"></i> Cancel Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="certificateCanvas" style="display: none;"></canvas>
+
+    <footer>
+        <p>&copy; 2025 ZeroTrace. All rights reserved.</p>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const downloadButtons = document.querySelectorAll('.platform-download:not([href])');
+    const progressModal = document.getElementById('download-progress');
+    const progress = document.getElementById('progress');
+    const status = document.getElementById('status');
+    const fileSize = document.getElementById('file-size');
+    const downloadSpeed = document.getElementById('download-speed');
+    const closeProgress = document.querySelector('.close-progress');
+    const cancelButton = document.getElementById('cancel-download');
+    let downloadInterval;
+
+    const platformSizes = {
+        windows: 245,
+        mac: 220,
+        android: 85,
+        ios: 80
+    };
+
+    function startDownload(platform) {
+        progress.style.width = '0%';
+        let downloadProgress = 0;
+        
+        const platformIcon = document.querySelector('.progress-container .platform-icon');
+        platformIcon.className = `platform-icon fa-brands fa-${platform === 'mac' ? 'apple' : platform}`;
+        
+        const totalSize = platformSizes[platform];
+        fileSize.textContent = totalSize;
+        
+        progressModal.style.display = 'block';
+
+        downloadInterval = setInterval(() => {
+            if (downloadProgress < 100) {
+                downloadProgress += 1;
+                progress.style.width = `${downloadProgress}%`;
+                
+                const speed = (Math.random() * 2 + 1).toFixed(1);
+                downloadSpeed.textContent = speed;
+                
+                if (downloadProgress < 95) {
+                    status.textContent = `Downloading... ${downloadProgress}%`;
+                } else {
+                    status.textContent = 'Finalizing...';
+                }
+            } else {
+                clearInterval(downloadInterval);
+                status.textContent = 'Download Complete!';
+                setTimeout(() => {
+                    progressModal.style.display = 'none';
+                    resetDownload();
+                }, 2000);
+            }
+        }, 100);
+    }
+
+    function resetDownload() {
+        progress.style.width = '0%';
+        status.textContent = 'Starting download...';
+        fileSize.textContent = '0';
+        downloadSpeed.textContent = '0';
+    }
+
+    downloadButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            const platform = button.dataset.platform;
+            if (platform) {
+                startDownload(platform);
+            }
+        });
+    });
+
+    cancelButton.addEventListener('click', () => {
+        clearInterval(downloadInterval);
+        status.textContent = 'Download Cancelled';
+        setTimeout(() => {
+            progressModal.style.display = 'none';
+            resetDownload();
+        }, 1000);
+    });
+
+    closeProgress.addEventListener('click', () => {
+        clearInterval(downloadInterval);
+        progressModal.style.display = 'none';
+        resetDownload();
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === progressModal) {
+            clearInterval(downloadInterval);
+            progressModal.style.display = 'none';
+            resetDownload();
+        }
+    });
+});
+
+function generateCertificate(certId, certDate) {
+    const canvas = document.getElementById('certificateCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Set canvas size (A4 dimensions at 300 DPI)
+    canvas.width = 2480;
+    canvas.height = 3508;
+    
+    // Set background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Add border
+    ctx.strokeStyle = '#2A4365';
+    ctx.lineWidth = 20;
+    ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
+    
+    // Add header
+    ctx.fillStyle = '#2A4365';
+    ctx.font = 'bold 120px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('ZeroTrace', canvas.width/2, 300);
+    ctx.font = 'bold 80px Arial';
+    ctx.fillText('Certificate of Data Erasure', canvas.width/2, 450);
+    
+    // Add certificate details
+    ctx.font = '60px Arial';
+    ctx.fillStyle = '#2D3748';
+    ctx.textAlign = 'left';
+    const startY = 700;
+    const lineHeight = 100;
+    
+    ctx.fillText(`Certificate ID: ${certId}`, 200, startY);
+    ctx.fillText(`Date: ${certDate}`, 200, startY + lineHeight);
+    ctx.fillText(`Device Type: Hard Drive`, 200, startY + lineHeight * 2);
+    ctx.fillText(`Status: Successfully Wiped`, 200, startY + lineHeight * 3);
+    
+    // Add verification text
+    ctx.font = '50px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('This document certifies that all data has been permanently', canvas.width/2, startY + lineHeight * 5);
+    ctx.fillText('and securely erased according to industry standards.', canvas.width/2, startY + lineHeight * 6);
+    
+    // Add seal
+    ctx.beginPath();
+    ctx.arc(canvas.width/2, startY + lineHeight * 8, 200, 0, Math.PI * 2);
+    ctx.strokeStyle = '#48BB78';
+    ctx.lineWidth = 10;
+    ctx.stroke();
+    
+    // Add verified text
+    ctx.font = 'bold 70px Arial';
+    ctx.fillStyle = '#48BB78';
+    ctx.fillText('VERIFIED', canvas.width/2, startY + lineHeight * 8);
+    
+    // Return as image URL
+    return canvas.toDataURL('image/jpeg', 0.8);
+}
+
+// Modify the download certificate function
+document.querySelector('.cert-download-btn').addEventListener('click', () => {
+    const certId = document.getElementById('cert-id').textContent;
+    const certDate = document.getElementById('cert-date').textContent;
+    
+    const imageUrl = generateCertificate(certId, certDate);
+    
+    // Create download link
+    const a = document.createElement('a');
+    a.href = imageUrl;
+    a.download = `ZeroTrace-Certificate-${certId}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+});
+</script>
+</body>
+</html>

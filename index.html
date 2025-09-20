@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZeroTrace - A privacy-focused application for secure browsing">
+    <title>ZeroTrace - Privacy-First Browsing Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2A4365;
+            --secondary-color: #4299E1;
+            --accent-color: #48BB78;
+            --text-color: #2D3748;
+            --background-color: #FFFFFF;
+            --gray-light: #EDF2F7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        nav h1 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        #download-section {
+            background-color: var(--gray-light);
+            padding: 3rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        #download-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        #download-button:hover {
+            transform: translateY(-2px);
+            background-color: #3da067;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            width: 100%;
+            margin-top: 4rem;  /* Add space above footer */
+        }
+
+        .about-section {
+            padding: 4rem 0;
+            background-color: var(--background-color);
+        }
+
+        .description-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .description-card {
+            background-color: var(--gray-light);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .description-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .benefits-list {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .benefits-list li {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .platforms-section {
+            padding: 4rem 0;
+            background-color: var(--gray-light);
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .platform-card {
+            background: var(--background-color);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .platform-download i, .store-button i {
+            margin-right: 0.5rem;
+        }
+
+        .platform-download, .store-button {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            margin-top: 1rem;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .platform-download:hover, .store-button:hover {
+            background-color: #3da067;
+        }
+
+        /* Enhanced Button Hover Effects */
+        .cta-button, #download-button, .platform-download, .store-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .cta-button:before, #download-button:before, .platform-download:before, .store-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover:before, #download-button:hover:before, 
+        .platform-download:hover:before, .store-button:hover:before {
+            left: 0;
+        }
+
+        .cta-button:hover, #download-button:hover, 
+        .platform-download:hover, .store-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Enhanced Card Hover Effects */
+        .platform-card, .description-card {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .platform-card:after, .description-card:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            opacity: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            z-index: -1;
+        }
+
+        .platform-card:hover:after, .description-card:hover:after {
+            opacity: 1;
+        }
+
+        /* Navigation Link Hover Effects */
+        nav a {
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        /* Platform Icon Hover Effects */
+        .platform-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.1);
+            color: var(--accent-color);
+        }
+
+        /* Description Card Hover Effects */
+        .description-card {
+            transition: all 0.3s ease;
+        }
+
+        .description-card:hover {
+            transform: translateY(-5px);
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Benefits List Hover Effects */
+        .benefits-list li {
+            transition: transform 0.2s ease, padding-left 0.2s ease;
+            cursor: default;
+        }
+
+        .benefits-list li:hover {
+            transform: translateX(10px);
+            color: var(--primary-color);
+        }
+
+        /* Smooth transition for all hover effects */
+        * {
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .platforms-section {
+            scroll-margin-top: 2rem; /* Adds some space when scrolling to the section */
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--background-color);
+            border-radius: 10px;
+            max-width: 500px;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 1rem;
+            top: 0.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .certificate {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            background: var(--gray-light);
+        }
+
+        .certificate-header {
+            margin-bottom: 2rem;
+        }
+
+        .certificate-header i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .certificate-details {
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .certificate-details p {
+            margin: 1rem 0;
+        }
+
+        .success {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .seal {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin: 2rem 0;
+        }
+
+        .certificate-section {
+            background-color: var(--gray-light);
+            padding: 4rem 2rem;
+            margin: 2rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .certificate-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .certificate-preview {
+            background: var(--background-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .preview-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .certificate-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+            padding: 0 2rem;
+        }
+
+        .certificate-features li {
+            margin: 1rem 0;
+            color: var(--text-color);
+        }
+
+        .certificate-features i {
+            color: var(--accent-color);
+            margin-right: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .description-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .modal-content {
+                width: 90%;
+            }
+        }
+
+        /* Landscape Modal Styles */
+        .modal-content.landscape {
+            width: 90%;
+            max-width: 900px;
+            margin: 10vh auto;
+            padding: 2rem;
+        }
+
+        .certificate {
+            background: linear-gradient(135deg, var(--background-color) 0%, var(--gray-light) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            min-height: 400px;
+        }
+
+        .cert-left {
+            border-right: 2px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .cert-logo {
+            text-align: center;
+        }
+
+        .cert-logo i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .cert-logo h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .cert-seal {
+            text-align: center;
+        }
+
+        .cert-seal i {
+            font-size: 5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .cert-seal .success {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .cert-right {
+            padding: 2rem;
+        }
+
+        .cert-right h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cert-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-verification {
+            margin-top: 3rem;
+            padding: 1rem;
+            border-top: 1px solid var(--primary-color);
+            text-align: center;
+            font-style: italic;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cert-download-btn {
+            background-color: var(--accent-color);
+            margin-top: 1rem;
+        }
+
+        .cert-download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .certificate-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cert-left {
+                border-right: none;
+                border-bottom: 2px solid var(--primary-color);
+                padding-bottom: 2rem;
+            }
+            
+            .cert-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        /* Progress Modal Styles */
+        .progress-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .progress-content {
+            position: relative;
+            background-color: var(--background-color);
+            margin: 15vh auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-container {
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .status {
+            margin: 1rem 0;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .download-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+            color: var(--text-color);
+        }
+
+        .close-progress {
+            position: absolute;
+            right: 1rem;
+            top: 0.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Add to your existing styles */
+        .certificate-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .certificate-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>ZeroTrace</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="download.html">Download</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section>
+            <h2>Your Privacy Matters</h2>
+            <p>ZeroTrace is WipeSecure application that erases data across devices and generates tamper-proof wipe certificates to protect your digital footprint.</p>
+        </section>
+        
+        <section id="download-section">
+            <h2>Download ZeroTrace</h2>
+            <p>Choose your platform to get started:</p>
+            <button id="download-button">Download Now</button>
+        </section>
+
+        <section class="about-section">
+            <h2>About ZeroTrace</h2>
+            <div class="description-grid">
+                <div class="description-card">
+                    <h3>What is ZeroTrace?</h3>
+                    <p>ZeroTrace is our solution — a secure, auditable, and user-friendly tool that helps people wipe data with confidence and recycle their devices responsibly.</p>
+                </div>
+                
+                <div class="description-card">
+                    <h3>Key Benefits</h3>
+                    <ul class="benefits-list">
+                        <li>End-to-end encryption for all your data</li>
+                        <li>No activity logs or user tracking</li>
+                        <li>Cross-platform compatibility</li>
+                        <li>Single click simplicity</li>
+                    </ul>
+                </div>
+
+                <div class="description-card">
+                    <h3>How It Works</h3>
+                    <p>Think about all the phones, laptops, and hard drives lying unused because we’re unsure whether a simple “factory reset” or manual delete truly removes personal information. That uncertainty not only keeps valuable gadgets locked away but also adds to India’s growing e-waste burden.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="platforms-section">
+            <h2>Available Platforms</h2>
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <i class="fa-brands fa-windows platform-icon"></i>
+                    <h3>Windows</h3>
+                    <p>Version 1.0.0</p>
+                    <button class="platform-download" data-platform="windows">
+                        <i class="fa-solid fa-download"></i> Download for Windows
+                    </button>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-apple platform-icon"></i>
+                    <h3>macOS</h3>
+                    <p>Version 1.0.0</p>
+                    <button class="platform-download" data-platform="mac">
+                        <i class="fa-solid fa-download"></i> Download for Mac
+                    </button>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-android platform-icon"></i>
+                    <h3>Android</h3>
+                    <p>Version 1.0.0</p>
+                    <a href="https://play.google.com/store" class="store-button">
+                        <i class="fa-brands fa-google-play"></i> Get it on Google Play
+                    </a>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-app-store-ios platform-icon"></i>
+                    <h3>iOS</h3>
+                    <p>Version 1.0.0</p>
+                    <a href="https://apps.apple.com" class="store-button">
+                        <i class="fa-brands fa-app-store"></i> Download on App Store
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="certificate-section">
+            <div class="section-header">
+                <h2>Secure Data Erasure Certificate</h2>
+                <p>Every data wipe operation is verified and documented</p>
+            </div>
+            <div class="certificate-container">
+                <div class="certificate-preview">
+                    <div class="preview-content">
+                        <i class="fas fa-shield-check platform-icon"></i>
+                        <h3>Digital Verification</h3>
+                        <ul class="certificate-features">
+                            <li><i class="fas fa-check"></i> Tamper-proof certification</li>
+                            <li><i class="fas fa-check"></i> Detailed wipe report</li>
+                            <li><i class="fas fa-check"></i> Compliance ready documentation</li>
+                        </ul>
+                        <button class="platform-download" id="view-sample-cert">
+                            <i class="fas fa-certificate"></i>
+                            <span>View Sample Certificate</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate Modal -->
+        <div id="certificate-modal" class="modal">
+            <div class="modal-content landscape">
+                <span class="close-modal">&times;</span>
+                <div class="certificate">
+                    <div class="certificate-grid">
+                        <div class="cert-left">
+                            <div class="cert-logo">
+                                <i class="fas fa-shield-alt"></i>
+                                <h2>ZeroTrace</h2>
+                            </div>
+                            <div class="cert-seal">
+                                <i class="fas fa-certificate"></i>
+                                <span class="success">VERIFIED</span>
+                            </div>
+                        </div>
+                        <div class="cert-right">
+                            <h2>Certificate of Data Erasure</h2>
+                            <div class="certificate-details">
+                                <div class="cert-row">
+                                    <p><strong>Certificate ID:</strong> <span id="cert-id">ZT-12345ABC</span></p>
+                                    <p><strong>Date:</strong> <span id="cert-date">September 19, 2025</span></p>
+                                </div>
+                                <div class="cert-row">
+                                    <p><strong>Device Type:</strong> Hard Drive</p>
+                                    <p><strong>Status:</strong> <span class="success">Successfully Wiped</span></p>
+                                </div>
+                                <div class="cert-verification">
+                                    <p>This certificate verifies that all data has been successfully and permanently erased according to industry standards.</p>
+                                    <button class="platform-download cert-download-btn">
+                                        <i class="fas fa-download"></i>
+                                        <span>Download Certificate</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Progress Modal -->
+        <div id="download-progress" class="progress-modal">
+            <div class="progress-content">
+                <span class="close-progress">&times;</span>
+                <div class="progress-container">
+                    <i class="platform-icon"></i>
+                    <h2>Downloading ZeroTrace</h2>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <div class="status" id="status">Starting download...</div>
+                    <div class="download-info">
+                        <p>Size: <span id="file-size">0</span> MB</p>
+                        <p>Speed: <span id="download-speed">0</span> MB/s</p>
+                    </div>
+                    <button class="platform-download" id="cancel-download">
+                        <i class="fas fa-times"></i>
+                        <span>Cancel Download</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 ZeroTrace. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const downloadButtons = document.querySelectorAll('.platform-download');
+            const progressModal = document.getElementById('download-progress');
+            const progress = document.getElementById('progress');
+            const status = document.getElementById('status');
+            const fileSize = document.getElementById('file-size');
+            const downloadSpeed = document.getElementById('download-speed');
+            const cancelButton = document.getElementById('cancel-download');
+            const closeProgress = document.querySelector('.close-progress');
+            let downloadInterval;
+
+            function startDownload(platform) {
+                progressModal.style.display = 'block';
+                const platformIcon = document.querySelector('.progress-container .platform-icon');
+                platformIcon.className = `platform-icon fa-brands fa-${platform === 'mac' ? 'apple' : platform}`;
+
+                let downloadProgress = 0;
+                const totalSize = 150; // Mock file size in MB
+                fileSize.textContent = totalSize;
+
+                downloadInterval = setInterval(() => {
+                    if (downloadProgress < 100) {
+                        downloadProgress += 1;
+                        progress.style.width = `${downloadProgress}%`;
+                        
+                        const speed = (Math.random() * 2 + 1).toFixed(1);
+                        downloadSpeed.textContent = speed;
+                        
+                        if (downloadProgress < 95) {
+                            status.textContent = `Downloading... ${downloadProgress}%`;
+                        } else {
+                            status.textContent = 'Finalizing...';
+                        }
+                    } else {
+                        clearInterval(downloadInterval);
+                        status.textContent = 'Download Complete!';
+                        setTimeout(() => {
+                            progressModal.style.display = 'none';
+                            resetDownload();
+                        }, 2000);
+                    }
+                }, 100);
+            }
+
+            function resetDownload() {
+                progress.style.width = '0%';
+                status.textContent = 'Starting download...';
+                fileSize.textContent = '0';
+                downloadSpeed.textContent = '0';
+            }
+
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const platform = e.target.closest('.platform-download').dataset.platform;
+                    startDownload(platform);
+                });
+            });
+
+            cancelButton.addEventListener('click', () => {
+                clearInterval(downloadInterval);
+                status.textContent = 'Download Cancelled';
+                setTimeout(() => {
+                    progressModal.style.display = 'none';
+                    resetDownload();
+                }, 1000);
+            });
+
+            closeProgress.addEventListener('click', () => {
+                clearInterval(downloadInterval);
+                progressModal.style.display = 'none';
+                resetDownload();
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === progressModal) {
+                    clearInterval(downloadInterval);
+                    progressModal.style.display = 'none';
+                    resetDownload();
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const downloadButton = document.getElementById('download-button');
+            
+            function detectOS() {
+                const userAgent = window.navigator.userAgent;
+                if (userAgent.indexOf('Windows') !== -1) return 'windows';
+                if (userAgent.indexOf('Mac') !== -1) return 'mac';
+                if (userAgent.indexOf('Linux') !== -1) return 'linux';
+                return 'windows'; // Default fallback
+            }
+
+            const downloadUrls = {
+                windows: 'https://downloads.zerotrace.com/latest/zerotrace-windows.exe',
+                mac: 'https://downloads.zerotrace.com/latest/zerotrace-mac.dmg',
+                linux: 'https://downloads.zerotrace.com/latest/zerotrace-linux.AppImage'
+            };
+
+            downloadButton.addEventListener('click', () => {
+                // Smooth scroll to platforms section
+                document.querySelector('.platforms-section').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        document.querySelectorAll('.platform-download').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const platform = e.target.closest('.platform_download').dataset.platform;
+                // Open download progress in a popup window
+                window.open(
+                    `download-progress.html?platform=${platform}`,
+                    'downloadProgress',
+                    'width=400,height=400,resizable=no'
+                );
+            });
+        });
+
+        // Certificate modal functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('certificate-modal');
+            const viewCertBtn = document.getElementById('view-sample-cert');
+            const closeModal = document.querySelector('.close-modal');
+            
+            // Remove platform-download class from certificate view button
+            viewCertBtn.className = 'certificate-button'; // Change the class to avoid conflict
+            
+            viewCertBtn.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent any default behavior
+                e.stopPropagation(); // Stop event bubbling
+                modal.style.display = 'block';
+            });
+
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        const certDownloadBtn = document.querySelector('.cert-download-btn');
+    
+        certDownloadBtn.addEventListener('click', () => {
+            const certId = document.getElementById('cert-id').textContent;
+            const certDate = document.getElementById('cert-date').textContent;
+            
+            const certificateContent = `
+ZeroTrace Data Erasure Certificate
+---------------------------------
+Certificate ID: ${certId}
+Date: ${certDate}
+Status: Successfully Wiped
+Device Type: Hard Drive
+
+This document certifies that all data has been permanently 
+and securely erased according to industry standards.
+
+Verified by ZeroTrace Security Solutions
+`;
+            
+            const blob = new Blob([certificateContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ZeroTrace-Certificate-${certId}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        });
+    </script>
+</body>
+</html>
